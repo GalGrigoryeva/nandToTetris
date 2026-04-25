@@ -1,0 +1,41 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/Mux4Way16.hdl
+/**
+ * 4-way 16-bit multiplexor:
+ * out = a if sel = 00
+ *       b if sel = 01
+ *       c if sel = 10
+ *       d if sel = 11
+ */
+CHIP Mux4Way16 {
+    IN a[16], b[16], c[16], d[16], sel[2];
+    OUT out[16];
+    
+    PARTS:
+    //// Replace this comment with your code.
+    Not(in=sel[1], out=notSel0);
+    Not(in=sel[0], out=notSel1);
+
+    And(a=notSel0, b=notSel1, out=sel00);
+    Mux16(a=false, b=a, sel=sel00, out=out1);
+    
+    And(a=notSel0, b=sel[0], out=sel01);
+    Mux16(a=false, b=b, sel=sel01 , out=out2);
+
+    And(a=sel[1], b=notSel1, out=sel10);
+    Mux16(a=false, b=c, sel=sel10, out=out3);
+
+    And(a=sel[1], b=sel[0], out=sel11);
+    Mux16(a=false, b=d, sel=sel11, out=out4);
+
+    Or16(a=out1, b=out2, out=out1Orout2);
+    Or16(a=out3, b=out4, out=out3Orout4);
+    Or16(a=out1Orout2, b=out3Orout4, out=out);
+
+    ////  Mux16(a=a, b=b, sel=sel[0], out=absel0);
+    ////  Mux16(a=c, b=d, sel=sel[0], out=cdsel0);
+    ////  Mux16(a=absel0, b=cdsel0, sel=sel[1], out=out);
+
+}
