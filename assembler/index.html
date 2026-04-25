@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hack Assembler</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <main>
+      <h1>Hack Assembler</h1>
+
+      <div class="file-input-container">
+        <label for="asmFileInput">ASM файл для сборки:</label>
+        <input id="asmFileInput" name="asm-file" type="file" accept=".asm,text/plain">
+        <label for="expectedHackInput">Эталонный HACK файл (для сравнения):</label>
+        <input id="expectedHackInput" name="expected-hack-file" type="file" accept=".hack,text/plain">
+        <button id="assembleButton" type="button" disabled>Parse</button>
+        <a id="downloadHackLink" href="#" download="program.hack" hidden>Скачать .hack</a>
+      </div>
+
+      <section id="diffSection" hidden>
+        <h2>Сравнение с эталоном</h2>
+
+        <table id="diffTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Generated</th>
+              <th>Expected</th>
+            </tr>
+          </thead>
+          <tbody id="diffTableBody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

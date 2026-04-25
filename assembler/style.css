@@ -1,0 +1,53 @@
+.file-input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+#hackOutputPreview {
+    margin-top: 20px;
+    padding: 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    width: min(100%, 640px);
+    min-height: 120px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+#diffSection {
+    margin-top: 24px;
+    width: min(100%, 900px);
+}
+
+#diffTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#diffTable th,
+#diffTable td {
+    border: 1px solid #d9d9d9;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+    font-family: monospace;
+}
+
+#diffTable th:first-child,
+#diffTable td:first-child {
+    width: 48px;
+}
+
+.diff-same {
+    background: #f4fff4;
+}
+
+.diff-mismatch {
+    background: #fff3f3;
+}
+
+.diff-missing {
+    background: #fffbe6;
+}
